@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: 'Roboto Condensed', sans-serif;    
+    height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("../static/img/TłaCiemne1.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0.09;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.navbar {
+    position: relative;
+    z-index: 1;
+    display: flex;                  
+    align-items: center;           
+    justify-content: flex-start;    
+    background-color: #002b5c;      
+    height: 70px;                   
+    padding: 0 20px;                
+}
+
+.logo img {
+    height: 50px;                  
+    width: auto;                    
+}
+
+header {
+    position: relative;
+    z-index: 1;
+    padding-top: 100px; 
+    text-align: center;
+    color: white;
+    font-size: 50px;
+    margin: 0;
+}
+
+footer {
+    position: fixed;
+    z-index: 1;
+    right: 30px;
+    bottom: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: white;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.team-box {
+    display: inline-block;                
+    background: rgba(0, 43, 92, 0.75);    
+    color: white;   
+    font-family:'Roboto Condensed', sans-serif;                      
+    padding: 1px 10px;                   
+    border-radius: 20px;                  
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(4px);          
+    text-transform: uppercase;            
+    letter-spacing: 2px;     
+}
+
+.team-box h1 {
+    margin: 0;                          
+    font-size: 48px;                    
+}
