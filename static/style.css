@@ -27,9 +27,21 @@ body::before {
     display: flex;                  
     align-items: center;           
     justify-content: flex-start;    
-    background-color: #002b5c;      
+    background-color: rgba(0, 43, 92, 0.75);      
     height: 70px;                   
-    padding: 0 20px;                
+    padding: 0 20px;     
+    color: white;    
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);      
+}
+
+.nav-text {
+    margin-left: 20px;                   
+    color: white;
+    font-size: 24px;    
+    font-weight: bold;  
+    font-family: 'Roboto Condensed', sans-serif;
+    text-align: center;
+
 }
 
 .logo img {
@@ -107,3 +119,59 @@ footer {
     color: gold;                
     cursor: pointer;           
 }
+
+.table-container {
+    margin-top: 20px; 
+    margin-left: 20px;
+    margin-right: 20px;
+    overflow-x: auto;  
+    overflow-y: auto;    
+    max-height: 80vh;                           
+    background: rgba(0, 43, 92, 0.75);    
+    padding: 20px;                 
+    border-radius: 10px;           
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(4px);    
+}
+
+.players-table {
+    width: 100%;                    
+    border-collapse: collapse;     
+    min-width: 1200px;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: white;
+    table-layout: fixed;
+}
+
+.players-table th,
+.players-table td {
+  padding: 12px 15px;
+  text-align: center;   
+  border-bottom: 1px solid #ddd;
+  color: #fff;
+  white-space: nowrap;
+  background-color: #24416a;
+}
+
+.players-table thead th {
+    position: sticky;      
+    width: 100px;       
+    top: 0;                       
+    background-color: #004080;    
+    color: white;                 
+    padding: 10px;                
+    border-bottom: 2px solid #ddd;
+    text-align: center;
+}
+
+.players-table th:first-child,
+.players-table td:first-child {
+    position: sticky;
+    left: 0;
+    background-color: #004080;
+    z-index: 4;
+    color: white;
+    text-align: left;
+    width: 200px;
+}
+

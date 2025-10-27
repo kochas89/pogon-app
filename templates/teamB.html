@@ -2,4 +2,59 @@
 
 {% block content %}
 
+<header class="header">
+        <div class="team-box">
+        <h1>B Team Players</h1>
+        </div>
+</header>
+
+<body>
+    <div class="table-container">
+        <table class="players-table">
+        <thead>
+            <tr>
+                <th>Player Name</th>
+                <th>Minutes</th>
+                <th>Goals</th>
+                <th>Assists</th>
+                <th>Key passes</th>
+                <th>Key packing</th>
+                <th>Key behind</th>
+                <th>Dribbles</th>
+                <th>Dribbles won</th>
+                <th>Shots</th>
+                <th>Drive the ball</th>
+                <th>Block shots</th>
+                <th>Block crosses</th>
+                <th>Ball regain</th>
+                <th>Active pressing</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            {% for stat in player.stats.all %}
+            <tr>
+                <td>{{ player.name }} {{ player.lastname }}</td>
+                <td>{{ stat.minutes }}</td>
+                <td>{{ stat.goals }}</td>
+                <td>{{ stat.assists }}</td>
+                <td>{{ stat.key_passes }}</td>
+                <td>{{ stat.key_packing }}</td>
+                <td>{{ stat.key_behind }}</td>
+                <td>{{ stat.dribbles }}</td>
+                <td>{{ stat.dribbles_won }}</td>
+                <td>{{ stat.shots }}</td>
+                <td>{{ stat.drive_the_ball }}</td>
+                <td>{{ stat.block_shots }}</td>
+                <td>{{ stat.block_crosses }}</td>
+                <td>{{ stat.ball_regain }}</td>
+                <td>{{ stat.active_pressing }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+        </table>
+    </div>
+</body>
+
 {% endblock %}

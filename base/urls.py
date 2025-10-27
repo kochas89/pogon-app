@@ -3,7 +3,7 @@ from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('teamB/', views.teamB, name='teamB'),
+    path('teamB/', views.players_list_bteam, name='teamB'),
     path('u19/', views.u19, name='u19'),
     path('u17/', views.u17, name='u17'),
     path('u15/', views.u15, name='u15'),
