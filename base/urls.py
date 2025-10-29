@@ -8,4 +8,5 @@ urlpatterns = [
     path('u17/', views.u17, name='u17'),
     path('u15/', views.u15, name='u15'),
     path('u14/', views.u14, name='u14'),
+    path('player/<int:pk>/', views.player_profile, name='player_profile'),
 ]

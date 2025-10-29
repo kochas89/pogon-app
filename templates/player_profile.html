@@ -1,0 +1,61 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<header class="header">
+  <div class="player-info">
+    <h1>{{ player.name }} {{ player.lastname }}</h1>
+    <p>Team: {{ player.team }}</p>
+    <p>Birth year: {{ player.birth_date }}</p>
+  </div>
+</header>
+
+ <div class="player-stats">
+    <table>
+      <thead>
+        <tr>
+          <th>Minutes</th>
+          <th>Goals</th>
+          <th>Assists</th>
+          <th>Key passes</th>
+          <th>Key packing</th>
+          <th>Key behind</th>
+          <th>Dribbles</th>
+          <th>Dribbles won</th>
+          <th>Shots</th>
+          <th>Drive the ball</th>
+          <th>Block shots</th>
+          <th>Block crosses</th>
+          <th>Ball regain</th>
+          <th>Active pressing</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in stats %}
+        <tr>
+          <td>{{ s.minutes }}</td>
+          <td>{{ s.goals }}</td>
+          <td>{{ s.assists }}</td>
+          <td>{{ s.key_passes }}</td>
+          <td>{{ s.key_packing }}</td>
+          <td>{{ s.key_behind }}</td>
+          <td>{{ s.dribbles }}</td>
+          <td>{{ s.dribbles_won }}</td>
+          <td>{{ s.shots }}</td>
+          <td>{{ s.drive_the_ball }}</td>
+          <td>{{ s.block_shots }}</td>
+          <td>{{ s.block_crosses }}</td>
+          <td>{{ s.ball_regain }}</td>
+          <td>{{ s.active_pressing }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="14">No stats available for this player.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -34,7 +34,11 @@
             {% for player in players %}
             {% for stat in player.stats.all %}
             <tr>
-                <td>{{ player.name }} {{ player.lastname }}</td>
+                <td>
+                    <a href= "{% url 'player_profile' player.pk %}" class = "player-link">
+                    {{ player.name }} {{ player.lastname }}
+                    </a>
+                </td>
                 <td>{{ stat.minutes }}</td>
                 <td>{{ stat.goals }}</td>
                 <td>{{ stat.assists }}</td>
