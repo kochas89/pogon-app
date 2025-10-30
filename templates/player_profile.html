@@ -5,8 +5,6 @@
 <header class="header">
   <div class="player-info">
     <h1>{{ player.name }} {{ player.lastname }}</h1>
-    <p>Team: {{ player.team }}</p>
-    <p>Birth year: {{ player.birth_date }}</p>
   </div>
 </header>
 
@@ -57,5 +55,122 @@
     </table>
   </div>
 </div>
+
+{{ radar_data|json_script:"radar-data" }}
+
+<canvas id="radarChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const canvas = document.getElementById('radarChart');
+    canvas.width = 500;
+    canvas.height = 500;
+    const ctx = canvas.getContext('2d');
+
+    const radar = JSON.parse(document.getElementById('radar-data').textContent);
+
+    const labels = [
+      'Goals','Assists','Key passes','Key packing','Key behind',
+      'Dribbles','Dribbles won','Shots','Drive the ball','Block shots',
+      'Block crosses','Ball regain','Active pressing'
+    ];
+
+    const dataValuesRaw = [
+      radar.goals,
+      radar.assists,
+      radar.key_passes,
+      radar.key_packing,
+      radar.key_behind,
+      radar.dribbles,
+      radar.dribbles_won,
+      radar.shots,
+      radar.drive_the_ball,
+      radar.block_shots,
+      radar.block_crosses,
+      radar.ball_regain,
+      radar.active_pressing
+    ];
+
+    console.log('radar:', radar);
+    console.log('dataValuesRaw:', dataValuesRaw);
+
+    
+    const dataValues = dataValuesRaw.map(v => {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    });
+
+    const KEYS = [
+        'goals','assists','key_passes','key_packing','key_behind',
+        'dribbles','dribbles_won','shots','drive_the_ball','block_shots',
+        'block_crosses','ball_regain','active_pressing'
+        ];
+
+
+        const TARGET_MAX = 200;  
+
+            const CAPS = {
+            goals: 10,
+            assists: 10,
+            key_passes: 10,
+            key_packing: 20,
+            key_behind: 10,
+            dribbles: 15,
+            dribbles_won: 15,
+            shots: 10,
+            drive_the_ball: 100,
+            block_shots: 20,
+            block_crosses: 20,
+            ball_regain: 150,
+            active_pressing: 150
+            };
+
+            const normalizedValues = dataValues.map((value, index) => {
+                const key = KEYS[index];
+                const cap = CAPS[key] || 1; 
+                const ratio = Math.max(0, Math.min(value / cap, 1)); 
+                return Math.round(ratio * TARGET_MAX); 
+                });
+
+                const plotValues = normalizedValues;
+
+        console.log('plotValues:', plotValues);
+
+    const data = {
+  labels: labels,
+  datasets: [{
+    label: '{{ player.name }} {{ player.lastname }}',
+    data: plotValues,
+    fill: true
+  }]
+};
+
+    const config = {
+      type: 'radar',
+      data: data,
+      options: {
+        responsive: false,
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: TARGET_MAX,
+            ticks: {
+              display: false
+              }
+            }
+        },
+        elements: {
+          line: { borderWidth: 2 }
+        },
+        plugins: {
+          legend: { display: true }
+        }
+      }
+    };
+
+    new Chart(ctx, config);
+  });
+</script>
 
 {% endblock %}

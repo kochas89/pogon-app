@@ -26,4 +26,22 @@ def players_list_bteam(request):
 def player_profile (request, pk):
     player = get_object_or_404(Players, pk=pk)
     stats = Stats.objects.all().filter(player_id=pk)
-    return render(request, 'player_profile.html', {'player': player, 'stats': stats})
+    latest_stat = Stats.objects.filter(player_id=pk).order_by('-id').first()
+    radar_data = {
+        'minutes': latest_stat.minutes,
+        'goals': latest_stat.goals,
+        'assists': latest_stat.assists,
+        'key_passes': latest_stat.key_passes,
+        'key_packing': latest_stat.key_packing,
+        'key_behind': latest_stat.key_behind,
+        'dribbles': latest_stat.dribbles,
+        'dribbles_won': latest_stat.dribbles_won,
+        'shots': latest_stat.shots,
+        'drive_the_ball': latest_stat.drive_the_ball,
+        'block_shots': latest_stat.block_shots,
+        'block_crosses': latest_stat.block_crosses,
+        'ball_regain': latest_stat.ball_regain,
+        'active_pressing': latest_stat.active_pressing,
+    }
+
+    return render(request, 'player_profile.html', {'player': player, 'stats': stats, 'radar_data': radar_data})
