@@ -44,4 +44,4 @@ def player_profile (request, pk):
         'active_pressing': latest_stat.active_pressing,
     }
 
-    return render(request, 'player_profile.html', {'player': player, 'stats': stats, 'radar_data': radar_data})
+    return render(request, 'player_profile.html', {'player': player, 'stats': stats, 'radar_data': radar_data, 'latest_stat': latest_stat})

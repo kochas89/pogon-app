@@ -5,6 +5,7 @@
 <header class="header">
   <div class="player-info">
     <h1>{{ player.name }} {{ player.lastname }}</h1>
+    <p> Team: <a class="player-link" href="{% url 'teamB' %}">{{player.team }}</a></p>
   </div>
 </header>
 
@@ -58,7 +59,11 @@
 
 {{ radar_data|json_script:"radar-data" }}
 
+<div class="radar-section">
+
+  <div class="radar-card">
 <canvas id="radarChart"></canvas>
+    </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
@@ -147,30 +152,88 @@
 };
 
     const config = {
-      type: 'radar',
-      data: data,
-      options: {
-        responsive: false,
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: TARGET_MAX,
-            ticks: {
-              display: false
-              }
-            }
+  type: 'radar',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: '{{ player.name }} {{ player.lastname }}',
+      data: plotValues,
+      fill: true,
+      backgroundColor: 'rgba(30, 144, 255, 0.3)',   
+      borderColor: 'rgba(0, 180, 255, 0.9)',         
+      pointBackgroundColor: '#FFD700',              
+      pointBorderColor: '#fff',                      
+      pointHoverBackgroundColor: '#fff',
+      pointHoverBorderColor: '#FFD700'
+    }]
+  },
+  options: {
+    responsive: false,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: TARGET_MAX,
+        angleLines: {
+          color: 'rgba(255, 255, 255, 0.2)'          
         },
-        elements: {
-          line: { borderWidth: 2 }
+        grid: {
+          color: 'rgba(255, 255, 255, 0.15)'          
         },
-        plugins: {
-          legend: { display: true }
+        pointLabels: {
+          color: 'rgba(255, 255, 255, 0.9)',          
+          font: { size: 12, family: 'Roboto Condensed' }
+        },
+        ticks: {
+          display: false
         }
       }
-    };
+    },
+    elements: {
+      line: { borderWidth: 2 }
+    },
+    plugins: {
+      legend: {
+        display: true,
+        labels: {
+          color: 'white',                            
+          font: { family: 'Roboto Condensed', size: 14 }
+        }
+      }
+    }
+  }
+};
 
     new Chart(ctx, config);
   });
 </script>
+
+<div class="attr-card">
+
+    <h3 class="attr-name">ATTRIBUTES</h3>
+
+    <div class="attr-col">
+      <p class="attr-p"> Minutes: {{ latest_stat.minutes }}</p>
+      <p class="attr-p"> Goals: {{ latest_stat.goals }}</p>
+      <p class="attr-p"> Assists: {{ latest_stat.assists }}</p>
+      <p class="attr-p"> Key passes: {{ latest_stat.key_passes }}</p>
+    </div>
+
+    <div class="attr-col">
+      <p class="attr-p"> Key packing: {{ latest_stat.key_packing }}</p>
+      <p class="attr-p"> Key behind: {{ latest_stat.key_behind }}</p>
+      <p class="attr-p"> Dribbles: {{ latest_stat.dribbles }}</p>
+      <p class="attr-p"> Dribbles won: {{ latest_stat.dribbles_won }}</p>
+      <p class="attr-p"> Shots: {{ latest_stat.shots }}</p>
+    </div>
+
+    <div class="attr-col">
+      <p class="attr-p"> Drive the ball: {{ latest_stat.drive_the_ball }}</p>
+      <p class="attr-p"> Block shots: {{ latest_stat.block_shots }}</p>
+      <p class="attr-p"> Block crosses: {{ latest_stat.block_crosses }}</p>
+      <p class="attr-p"> Ball regain: {{ latest_stat.ball_regain }}</p>
+      <p class="attr-p"> Active pressing: {{ latest_stat.active_pressing }}</p>
+    </div>
+
+</div>
 
 {% endblock %}
