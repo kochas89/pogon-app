@@ -27,6 +27,7 @@ def player_profile (request, pk):
     player = get_object_or_404(Players, pk=pk)
     stats = Stats.objects.all().filter(player_id=pk)
     latest_stat = Stats.objects.filter(player_id=pk).order_by('-id').first()
+    players = Players.objects.all().order_by('lastname', 'name')
     radar_data = {
         'minutes': latest_stat.minutes,
         'goals': latest_stat.goals,
@@ -44,4 +45,14 @@ def player_profile (request, pk):
         'active_pressing': latest_stat.active_pressing,
     }
 
-    return render(request, 'player_profile.html', {'player': player, 'stats': stats, 'radar_data': radar_data, 'latest_stat': latest_stat})
+    return render(
+        request,
+        'player_profile.html',
+        {
+            'player': player,
+            'players': players,
+            'stats': stats,
+            'radar_data': radar_data,
+            'latest_stat': latest_stat,
+        },
+    )

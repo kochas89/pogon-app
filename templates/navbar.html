@@ -12,5 +12,41 @@
             Pogoń Szczecin Academy Stats
         </h2>
         </div>
-       
+        <div class="nav-search">
+            {% if all_players %}
+            <form
+                action="#"
+                class="nav-search-form"
+                role="search"
+                aria-label="Quick player profile search"
+                data-player-search-form
+            >
+                <input
+                    type="search"
+                    class="nav-search-input"
+                    name="player_query"
+                    placeholder="Type player name..."
+                    aria-label="Type player name"
+                    list="player-search-options"
+                    autocomplete="off"
+                    required
+                    data-player-search-input
+                >
+                <datalist id="player-search-options">
+                    {% for roster_player in all_players %}
+                    <option
+                        value="{{ roster_player.lastname }} {{ roster_player.name }}"
+                        data-url="{% url 'player_profile' roster_player.pk %}"
+                    ></option>
+                    {% endfor %}
+                </datalist>
+                <button type="submit" class="nav-search-button">
+                    Search
+                </button>
+            </form>
+            <p class="nav-search-helper">Select a player to jump to their profile.</p>
+            {% else %}
+            <p class="nav-search-helper">Player list unavailable right now.</p>
+            {% endif %}
+        </div>
 </nav>

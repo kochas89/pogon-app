@@ -1,4 +1,5 @@
 {% extends 'main.html' %}
+{% load static %}
 
 {% block content %}
 
@@ -7,6 +8,28 @@
     <h1>{{ player.name }} {{ player.lastname }}</h1>
     <p> Team: <a class="player-link" href="{% url 'teamB' %}">{{player.team }}</a></p>
   </div>
+
+  <div class="player-dropdown">
+    <button id="dropbtn" type="button" aria-haspopup="true" aria-controls="dropdownMenu" aria-expanded="false">
+      Player profile search
+    </button>
+    <div id="dropdownMenu" class="dropdown hidden" role="menu">
+      {% if players %}
+        {% for roster_player in players %}
+          <a
+            href="{% url 'player_profile' roster_player.pk %}"
+            class="dropdown-link{% if roster_player.pk == player.pk %} active{% endif %}"
+            role="menuitem"
+          >
+            {{ roster_player.lastname }} {{ roster_player.name }}
+          </a>
+        {% endfor %}
+      {% else %}
+        <span class="dropdown-empty">No player profiles available.</span>
+      {% endif %}
+    </div>
+  </div>
+ 
 </header>
 
  <div class="player-stats">
